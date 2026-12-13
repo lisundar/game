@@ -676,12 +676,61 @@
       }
       if (tile.suit === 'tiao') {
         if (tile.val === 1) {
+          // 傳統台灣16張麻將「一條（精緻孔雀圖）」
           return `<svg viewBox="0 0 60 84">
-            <circle cx="30" cy="44" r="16" fill="#15803d"/>
-            <circle cx="30" cy="38" r="10" fill="#dc2626"/>
-            <polygon points="30,14 23,28 37,28" fill="#f59e0b"/>
-            <circle cx="27" cy="36" r="2" fill="#fff"/>
-            <circle cx="33" cy="36" r="2" fill="#fff"/>
+            <!-- 尾羽開屏外輪廓 -->
+            <path d="M14 54 C8 40, 14 22, 30 20 C46 22, 52 40, 46 54 C42 66, 18 66, 14 54 Z" fill="#15803d"/>
+            <path d="M18 52 C14 40, 19 26, 30 25 C41 26, 46 40, 42 52 C38 61, 22 61, 18 52 Z" fill="#1e3a8a"/>
+            <!-- 尾羽羽眼裝飾 -->
+            <circle cx="20" cy="36" r="2.6" fill="#f59e0b"/><circle cx="20" cy="36" r="1.1" fill="#dc2626"/>
+            <circle cx="40" cy="36" r="2.6" fill="#f59e0b"/><circle cx="40" cy="36" r="1.1" fill="#dc2626"/>
+            <circle cx="18" cy="48" r="2.6" fill="#f59e0b"/><circle cx="18" cy="48" r="1.1" fill="#15803d"/>
+            <circle cx="42" cy="48" r="2.6" fill="#f59e0b"/><circle cx="42" cy="48" r="1.1" fill="#15803d"/>
+            <circle cx="24" cy="57" r="2.4" fill="#f59e0b"/>
+            <circle cx="36" cy="57" r="2.4" fill="#f59e0b"/>
+            <!-- 孔雀頭冠三羽 -->
+            <line x1="30" y1="16" x2="25" y2="9" stroke="#15803d" stroke-width="1.6" stroke-linecap="round"/>
+            <line x1="30" y1="16" x2="30" y2="7" stroke="#dc2626" stroke-width="1.6" stroke-linecap="round"/>
+            <line x1="30" y1="16" x2="35" y2="9" stroke="#15803d" stroke-width="1.6" stroke-linecap="round"/>
+            <circle cx="25" cy="9" r="1.5" fill="#f59e0b"/>
+            <circle cx="30" cy="7" r="1.6" fill="#dc2626"/>
+            <circle cx="35" cy="9" r="1.5" fill="#f59e0b"/>
+            <!-- 孔雀頭頸與紅胸肚 -->
+            <path d="M26 22 C26 15, 34 15, 34 22 L36 36 C38 46, 35 55, 30 56 C25 55, 22 46, 24 36 Z" fill="#16a34a" stroke="#ffffff" stroke-width="0.8"/>
+            <ellipse cx="30" cy="43" rx="5.5" ry="9" fill="#dc2626"/>
+            <path d="M27 40 Q30 43 33 40 M26.5 45 Q30 48 33.5 45" fill="none" stroke="#fde047" stroke-width="1.1"/>
+            <!-- 眼睛與金黃鳥喙 -->
+            <circle cx="28.2" cy="19.5" r="1.3" fill="#ffffff"/>
+            <circle cx="28.2" cy="19.5" r="0.6" fill="#1c1917"/>
+            <polygon points="31,19.5 39,21 31,22.8" fill="#f59e0b" stroke="#b45309" stroke-width="0.5"/>
+            <!-- 雙腳與棲枝 -->
+            <path d="M27 56 L25 68 M33 56 L35 68" stroke="#b45309" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M16 70 Q30 67 44 70" fill="none" stroke="#78350f" stroke-width="2.6" stroke-linecap="round"/>
+          </svg>`;
+        }
+        if (tile.val === 8) {
+          // 傳統台灣16張麻將「八條（經典 M 字對稱竹節）」
+          const drawStick = (x, y, h, color, angle = 0) => {
+            const cx = x;
+            const cy = y + h / 2;
+            const rot = angle !== 0 ? ` transform="rotate(${angle} ${cx} ${cy})"` : '';
+            return `<g${rot}>
+              <rect x="${x - 3.6}" y="${y}" width="7.2" height="${h}" rx="3.4" fill="${color}"/>
+              <line x1="${x}" y1="${y + 3}" x2="${x}" y2="${y + h - 3}" stroke="#ffffff" stroke-width="1.3" stroke-linecap="round"/>
+              <line x1="${x - 2.3}" y1="${cy}" x2="${x + 2.3}" y2="${cy}" stroke="#ffffff" stroke-width="1.1"/>
+            </g>`;
+          };
+          return `<svg viewBox="0 0 60 84">
+            <!-- 上半部：左邊八字斜竹（綠）＋ 右邊八字斜竹（紅/藍） -->
+            ${drawStick(15, 11, 27, '#15803d', 22)}
+            ${drawStick(25, 11, 27, '#15803d', -22)}
+            ${drawStick(35, 11, 27, '#dc2626', 22)}
+            ${drawStick(45, 11, 27, '#dc2626', -22)}
+            <!-- 下半部：四根整齊直立竹節（藍＋綠） -->
+            ${drawStick(14, 45, 28, '#1e3a8a', 0)}
+            ${drawStick(24.6, 45, 28, '#15803d', 0)}
+            ${drawStick(35.4, 45, 28, '#15803d', 0)}
+            ${drawStick(46, 45, 28, '#1e3a8a', 0)}
           </svg>`;
         }
         const stickCols = {
@@ -689,15 +738,11 @@
           3: [[30, 12, 22, '#1e3a8a'], [20, 44, 24, '#15803d'], [40, 44, 24, '#15803d']],
           4: [[21, 14, 24, '#1e3a8a'], [39, 14, 24, '#15803d'], [21, 46, 24, '#15803d'], [39, 46, 24, '#1e3a8a']],
           5: [[18, 14, 22, '#15803d'], [42, 14, 22, '#1e3a8a'], [30, 31, 22, '#dc2626'], [18, 48, 22, '#1e3a8a'], [42, 48, 22, '#15803d']],
-          6: [[21, 14, 24, '#15803d'], [39, 14, 24, '#15803d'], [21, 46, 24, '#1e3a8a'], [39, 46, 24, '#1e3a8a']],
+          6: [[18, 14, 24, '#15803d'], [30, 14, 24, '#15803d'], [42, 14, 24, '#15803d'], [18, 46, 24, '#1e3a8a'], [30, 46, 24, '#1e3a8a'], [42, 46, 24, '#1e3a8a']],
           7: [[30, 8, 18, '#dc2626'], [18, 30, 20, '#15803d'], [30, 30, 20, '#15803d'], [42, 30, 20, '#15803d'], [18, 54, 20, '#1e3a8a'], [30, 54, 20, '#1e3a8a'], [42, 54, 20, '#1e3a8a']],
-          8: [[18, 11, 18, '#15803d'], [30, 11, 18, '#15803d'], [42, 11, 18, '#15803d'], [23, 33, 18, '#dc2626'], [37, 33, 18, '#dc2626'], [18, 55, 18, '#1e3a8a'], [30, 55, 18, '#1e3a8a'], [42, 55, 18, '#1e3a8a']],
           9: [[18, 10, 18, '#dc2626'], [30, 10, 18, '#1e3a8a'], [42, 10, 18, '#15803d'], [18, 33, 18, '#dc2626'], [30, 33, 18, '#1e3a8a'], [42, 33, 18, '#15803d'], [18, 56, 18, '#dc2626'], [30, 56, 18, '#1e3a8a'], [42, 56, 18, '#15803d']]
         };
-        let list = stickCols[tile.val] || [];
-        if (tile.val === 6) {
-          list = [[18, 14, 24, '#15803d'], [30, 14, 24, '#15803d'], [42, 14, 24, '#15803d'], [18, 46, 24, '#1e3a8a'], [30, 46, 24, '#1e3a8a'], [42, 46, 24, '#1e3a8a']];
-        }
+        const list = stickCols[tile.val] || [];
         const rects = list.map(([x, y, h, c]) =>
           `<rect x="${x - 3.5}" y="${y}" width="7" height="${h}" rx="3.5" fill="${c}"/>
            <line x1="${x}" y1="${y + 3}" x2="${x}" y2="${y + h - 3}" stroke="#fff" stroke-width="1.2"/>`
@@ -985,26 +1030,35 @@
       }
       if (!firstKey) return true;
 
-      // 嘗試刻子
+      // 1. 嘗試拆出刻子（務必回溯還原 counts，避免污染後續順子分支）
       if (counts[firstKey] >= 3) {
         counts[firstKey] -= 3;
-        if (canFormMeldsRecursive(counts)) { counts[firstKey] += 3; return true; }
+        if (canFormMeldsRecursive(counts)) {
+          counts[firstKey] += 3;
+          return true;
+        }
         counts[firstKey] += 3;
       }
 
-      // 嘗試順子
+      // 2. 嘗試拆出順子（務必完整回溯還原 counts）
       const [suit, valStr] = firstKey.split('_');
       const val = parseInt(valStr, 10);
       if ((suit === 'wan' || suit === 'tong' || suit === 'tiao') && val <= 7) {
         const k2 = `${suit}_${val + 1}`;
         const k3 = `${suit}_${val + 2}`;
         if ((counts[k2] || 0) > 0 && (counts[k3] || 0) > 0) {
-          counts[firstKey]--; counts[k2]--; counts[k3]--;
+          counts[firstKey]--;
+          counts[k2]--;
+          counts[k3]--;
           if (canFormMeldsRecursive(counts)) {
-            counts[firstKey]++; counts[k2]++; counts[k3]++;
+            counts[firstKey]++;
+            counts[k2]++;
+            counts[k3]++;
             return true;
           }
-          counts[firstKey]++; counts[k2]++; counts[k3]++;
+          counts[firstKey]++;
+          counts[k2]++;
+          counts[k3]++;
         }
       }
       return false;
@@ -1032,12 +1086,12 @@
       if (handTiles.length % 3 !== 2) return false;
       if (isLiguLiguWin(handTiles, melds)) return true;
 
-      const counts = countTilesByCode(handTiles);
-      for (const k in counts) {
-        if (counts[k] >= 2) {
-          counts[k] -= 2;
-          if (canFormMeldsRecursive(counts)) return true;
-          counts[k] += 2;
+      const baseCounts = countTilesByCode(handTiles);
+      for (const k in baseCounts) {
+        if (baseCounts[k] >= 2) {
+          const testCounts = { ...baseCounts };
+          testCounts[k] -= 2;
+          if (canFormMeldsRecursive(testCounts)) return true;
         }
       }
       return false;
